@@ -243,7 +243,12 @@ dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);borde
 .mp .ql li.cur em{color:var(--ac)}
 .mp .ql li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:auto;text-align:start}
 .mp.pl .mt i{animation:bob 2.4s ease-in-out infinite}
-.mp .ra{display:flex;align-items:center;gap:6px;flex:none}
+.mp .ra{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}.mp .ra .qb{margin-left:auto}
+.mp{min-width:0}.mp .mh{margin-bottom:6px}.mp .mt{flex:1;width:100%}.mp .mt>div{min-width:0;flex:1}
+.mp .mt b{text-overflow:clip}.mp .mt b span{display:inline-block;white-space:nowrap}
+.mp .mt b.mq2 span{animation:mqt var(--t,8s) ease-in-out infinite alternate}
+@keyframes mqt{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--o))}}
+@media (prefers-reduced-motion:reduce){.mp .mt b.mq2 span{animation:none}.mp .mt b{text-overflow:ellipsis}}
 .mp button[hidden]{display:none}
 .mp .fv{padding:7px}.mp .fv svg{width:24px;height:24px}
 .mp .fv.on{color:#ffc83d}.mp .fv.on svg{fill:currentColor}.mp .fv.pop svg{animation:fvp .35s}
@@ -341,8 +346,8 @@ footer small{letter-spacing:.3em;font-size:11px;color:var(--mut)}
 <div class="sb" id="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" type="search" dir="auto" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" data-p="msp"><button class="go" id="sg" type="button" data-i="msb"></button></div>
 <div class="sr"><span id="sm"></span></div>
 <ul class="rl" id="rl"></ul>
-<div class="mh"><div class="mt"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></i><div><b id="mpn">—</b><small id="mpc"></small></div></div>
-<div class="ra"><button class="fv" id="mpfv" type="button" hidden aria-pressed="false" aria-label="favorite"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg></button><button class="qb" id="mpq" type="button"><span id="mpql">Playing queue</span><svg viewBox="0 0 24 24"><path d="M3 6h13M3 12h13M3 18h7"/><path d="M19 15V6l3 1" /><circle cx="17" cy="16" r="2.2"/></svg></button></div></div>
+<div class="mh"><div class="mt"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></i><div><b id="mpn">—</b><small id="mpc"></small></div></div></div>
+<div class="ra"><button class="fv" id="mpfv" type="button" hidden aria-pressed="false" aria-label="favorite"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg></button><button class="qb" id="mpq" type="button"><span id="mpql">Playing queue</span><svg viewBox="0 0 24 24"><path d="M3 6h13M3 12h13M3 18h7"/><path d="M19 15V6l3 1" /><circle cx="17" cy="16" r="2.2"/></svg></button></div>
 <div class="pr"><span id="mpa">00:00</span><input type="range" id="mps" min="0" max="1000" value="0" step="1"><span id="mpd">00:00</span></div>
 <div class="cs">
 <button id="mpb" type="button" aria-label="-10s"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4.5h4.5"/><text x="12" y="15.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="currentColor" stroke="none">10</text></svg></button>
@@ -644,6 +649,9 @@ const SONGS=[
  const dur=v=>{v=Math.round(+v||0);return v>0?Math.floor(v/60)+":"+String(v%60).padStart(2,"0"):""};
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  function lbl(){g("mpql").textContent=ar()?"قائمة التشغيل":"Playing queue";g("mpc").textContent=msg||((cur+1)+" / "+Q.length);}
+ function fitT(){const b=g("mpn"),sp=b.firstChild;if(!sp||sp.nodeType!==1)return;b.classList.remove("mq2");sp.style.removeProperty("--o");sp.style.removeProperty("--t");
+  const o=sp.scrollWidth-b.clientWidth;if(o>4){sp.style.setProperty("--o",-(o+8)+"px");sp.style.setProperty("--t",Math.max(6,o/22+4)+"s");b.classList.add("mq2")}}
+ function setTitle(n){g("mpn").innerHTML="<span>"+esc(n)+"</span>";requestAnimationFrame(fitT);setTimeout(fitT,300)}
  function stat(x){msg=x||"";lbl()}
  function smsg(x){g("sm").textContent=x||""}
  function list(){const on=Q===PLIST;g("mpl").innerHTML=PLIST.map((x,i)=>`<li data-i="${i}" class="${on&&i===cur?"cur":""}"><em>${on&&i===cur&&!au.paused&&!silent?"♪":(x.id?"★":i+1)}</em><span dir="auto">${esc(x.n)}${x.a?" — "+esc(x.a):""}</span></li>`).join("")}
@@ -676,7 +684,7 @@ const SONGS=[
  }
  function load(i,play){
   cur=(i+Q.length)%Q.length;const x=Q[cur],my=++tok;star();
-  msg="";g("mpn").textContent=x.n;sl.value=0;fill(sl);g("mpa").textContent="00:00";g("mpd").textContent="00:00";
+  msg="";setTitle(x.n);sl.value=0;fill(sl);g("mpa").textContent="00:00";g("mpd").textContent="00:00";
   if(x.u){setSrc(x.u);loaded=true;lbl();list();rlist();if(play)au.play().catch(()=>{});return}
   loaded=false;lbl();list();rlist();
   if(!play){au.pause();return}
@@ -710,7 +718,7 @@ const SONGS=[
  g("rl").onclick=e=>{const li=e.target.closest("li");if(!li||!RES[+li.dataset.i])return;const i=+li.dataset.i;unlock();
   if(Q!==RES){Q=RES;load(i,true)}else if(i===cur&&loaded)toggle();else load(i,true);
   g("rl").classList.remove("on");smsg("")};
- g("mpn").textContent=SONGS[0].n;lbl();list();star();fill(sl);fill(vs);
+ setTitle(SONGS[0].n);addEventListener("resize",fitT);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitT);lbl();list();star();fill(sl);fill(vs);
  g("mpfv").onclick=function(){const x=Q[cur];if(!x||!x.id)return;const i=FAV.findIndex(v=>v.id===x.id),A=ar();
   if(i>=0){FAV.splice(i,1);flash(A?"تم إلغاء النجمة":"Removed from favorites")}
   else{FAV.push({id:x.id,n:x.n,a:x.a,c:x.c,d:x.d});const n=FAV.length;
