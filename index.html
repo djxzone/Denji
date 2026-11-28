@@ -676,12 +676,20 @@ const SONGS=[
     if(!ok||d.status==="error")throw{srv:d.error};
     if(d.status==="ready")break;
     if(Date.now()-t0>120000)throw{};
-    await wait(1500);
+    await wait(400);
     if(my!==tok)return;
    }
    msg="";setSrc(API()+"/api/stream?id="+encodeURIComponent(x.id));loaded=true;lbl();au.play().catch(()=>{});
   }catch(e){if(my!==tok)return;stat((e&&e.srv)||t("mpf"))}
  }
+ // تجهيز مسبق: نجهّز الأغنية اللي بعد الحالية بالخلفية عشان تشتغل فوراً لما توصل لها
+ const PFD=new Set();
+ function pf(){
+  if(document.hidden||shuf||Q.length<2)return;
+  for(let k=1;k<=1;k++){const x=Q[(cur+k)%Q.length];
+   if(!x||!x.id||x.u||PFD.has(x.id)||x===Q[cur])continue;
+   fetch(API()+"/api/prepare?id="+encodeURIComponent(x.id)+"&pf=1").then(r=>r.json()).then(d=>{if(d&&(d.status==="ready"||d.status==="pending"))PFD.add(x.id)}).catch(()=>{})}}
+ setInterval(pf,3000);
  function load(i,play){
   cur=(i+Q.length)%Q.length;const x=Q[cur],my=++tok;star();
   msg="";setTitle(x.n);sl.value=0;fill(sl);g("mpa").textContent="00:00";g("mpd").textContent="00:00";
@@ -698,6 +706,7 @@ const SONGS=[
  async function doSearch(){
   const q=g("sq").value.trim();
   if(q.length<2){smsg(t("mpt"));return}
+  if(q===lastQ&&RES.length&&g("rl").classList.contains("on")){g("rl").classList.remove("on");smsg("");return}
   if(q===lastQ&&RES.length){sTok++;smsg("");g("sb").classList.remove("ld");g("rl").scrollTop=0;g("rl").classList.add("on");return}
   const my=++sTok;smsg(t("mss"));g("sb").classList.add("ld");g("rl").classList.remove("on");
   try{
@@ -705,7 +714,7 @@ const SONGS=[
    try{const r=await fetch(API()+"/api/search?q="+encodeURIComponent(q));ok=r.ok;d=await r.json().catch(()=>({}))}catch(e){throw{}}
    if(my!==sTok)return;
    if(!ok||!d.ok)throw{srv:d.error};
-   RES=(Array.isArray(d.items)?d.items:[]).map(x=>({id:x.id,n:x.title,a:x.artist,c:x.cover,d:x.duration}));
+   RES=(Array.isArray(d.items)?d.items:[]).slice(0,10).map(x=>({id:x.id,n:x.title,a:x.artist,c:x.cover,d:x.duration}));
    rlist();
    if(!RES.length){smsg(t("mso"));return}
    lastQ=q;smsg("");g("rl").scrollTop=0;g("rl").classList.add("on");
