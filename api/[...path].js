@@ -3,7 +3,7 @@
 // (لو أضفت BOT_ORIGIN هناك سابقاً فهو يتغلّب على العنوان الافتراضي تحت، حدّثه أو احذفه)
 const { Readable } = require("stream");
 
-const ORIGIN = (process.env.BOT_ORIGIN || "http://176.100.37.77:30283").replace(/\/+$/, "");
+const ORIGIN = (process.env.BOT_ORIGIN || "http://5.39.63.207:3509").replace(/\/+$/, "");
 const CHUNK = 3.5 * 1024 * 1024; // أقصى حجم لكل طلب صوت (حد Vercel للرد ~4.5MB)
 
 // بثّ الصوت (مع Range) لمشغل الموقع
