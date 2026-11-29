@@ -242,7 +242,7 @@ dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);borde
 .mp .ql li em{font-style:normal;flex:none;width:22px;text-align:center;color:var(--mut);font-size:13px}
 .mp .ql li.cur em{color:var(--ac)}
 .mp .ql li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:auto;text-align:start}
-.mp.pl .mt i{animation:bob 2.4s ease-in-out infinite}
+.mp.is-playing .mt i{animation:bob 2.4s ease-in-out infinite}
 .mp .ra{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}.mp .ra .qb{margin-left:auto}
 .mp{min-width:0}.mp .mh{margin-bottom:6px}.mp .mt{flex:1;width:100%}.mp .mt>div{min-width:0;flex:1}
 .mp .mt b{text-overflow:clip}.mp .mt b span{display:inline-block;white-space:nowrap}
@@ -285,6 +285,20 @@ footer small{letter-spacing:.3em;font-size:11px;color:var(--mut)}
 .mp .rl li small{display:block;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}
 .mp .rl li em{flex:none;font-style:normal;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 
+
+/* ===== تنسيق المشغل (حل التعارض + مظهر متناسق) ===== */
+.mp{display:block;padding:20px 22px 18px;max-width:600px;grid-template-columns:none}
+.mp .mh{padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 55%,transparent);margin-bottom:12px}
+.mp .mt{width:auto;flex:1;min-width:0}
+.mp .ra{margin:0 0 10px;min-height:38px}
+.mp .pr{margin:2px 0 6px}
+.mp .cs{gap:4px;margin-top:10px}
+.mp .rl{max-height:min(340px,48vh);scrollbar-width:thin}
+.mp .rl li{padding:9px 10px}
+.mp .rl li:not(:last-child){border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.mp .ql{max-height:240px}
+@media(min-width:900px){.mp{width:100%;margin-inline:auto;align-self:center}.mp .pp{width:62px;height:62px}}
+@media(max-width:420px){.mp{padding:16px 14px}.mp .cs button{padding:6px}.mp .pp{width:54px;height:54px}}
 @media(min-width:900px){footer{padding-bottom:110px}html[dir] .hl .logo{margin:0 auto 18px}html[dir] .hl .cap{margin-inline:auto;text-align:center}}
 </style></head><body>
 <div class="aur"><i></i><i></i><i></i></div><canvas id="stars"></canvas><div id="bar"></div>
@@ -747,8 +761,8 @@ const SONGS=[
  sl.oninput=()=>{fill(sl);if(isFinite(au.duration))au.currentTime=sl.value/1000*au.duration};
  au.onloadedmetadata=()=>{if(!silent)g("mpd").textContent=fm(au.duration)};
  au.ontimeupdate=()=>{if(silent||!isFinite(au.duration))return;sl.value=au.currentTime/au.duration*1000;fill(sl);g("mpa").textContent=fm(au.currentTime)};
- au.onplay=()=>{ul=true;if(silent)return;g("mpi").innerHTML=PA;box.classList.add("pl");list()};
- au.onpause=()=>{if(silent)return;g("mpi").innerHTML=PL;box.classList.remove("pl");list()};
+ au.onplay=()=>{ul=true;if(silent)return;g("mpi").innerHTML=PA;box.classList.add("is-playing");list()};
+ au.onpause=()=>{if(silent)return;g("mpi").innerHTML=PL;box.classList.remove("is-playing");list()};
  au.onended=()=>{if(silent)return;if(rep===2){au.currentTime=0;au.play()}else next(true)};
  au.onerror=()=>{if(silent)return;if(loaded&&au.src)stat(ar()?"تعذّر تشغيل الأغنية":"Can't play this track")};
  new MutationObserver(lbl).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
