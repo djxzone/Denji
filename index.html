@@ -716,6 +716,16 @@ const SONGS=[
   if(shuf&&Q.length>1){let n;do{n=Math.floor(Math.random()*Q.length)}while(n===cur);return load(n,true)}
   if(auto&&rep===0&&cur===Q.length-1){au.pause();return load(0,false)}
   load(cur+1,true)}
+ // ---------- إزالة المكرر من نتائج البحث ----------
+ function nk(v){return String(v||"").toLowerCase().replace(/[\(\[][^\)\]]*[\)\]]/g," ").replace(/\b(feat|ft|featuring|remaster(ed)?|radio edit|official|audio|video|lyrics?|explicit|clean|version)\b/g," ").replace(/[^\p{L}\p{N}]+/gu," ").trim()}
+ function addUniq(list,seen,items){
+  for(const x of items){
+   if(list.length>=10)break;
+   if(!x||!x.id)continue;
+   const key=nk(x.title)+"|"+nk(String(x.artist||"").split(/[,&،]|\bfeat\b|\bft\b/i)[0]);
+   if(seen.has(key)||seen.has("id:"+x.id))continue;
+   seen.add(key);seen.add("id:"+x.id);
+   list.push({id:x.id,n:x.title,a:x.artist,c:x.cover,d:x.duration})}}
  // ---------- البحث (مثل أمر .سبوتي بالبوت) ----------
  async function doSearch(){
   const q=g("sq").value.trim();
@@ -728,10 +738,27 @@ const SONGS=[
    try{const r=await fetch(API()+"/api/search?q="+encodeURIComponent(q));ok=r.ok;d=await r.json().catch(()=>({}))}catch(e){throw{}}
    if(my!==sTok)return;
    if(!ok||!d.ok)throw{srv:d.error};
-   RES=(Array.isArray(d.items)?d.items:[]).slice(0,10).map(x=>({id:x.id,n:x.title,a:x.artist,c:x.cover,d:x.duration}));
+   const seen=new Set(),mine=[];
+   addUniq(mine,seen,Array.isArray(d.items)?d.items:[]);
+   RES=mine;
    rlist();
    if(!RES.length){smsg(t("mso"));return}
    lastQ=q;smsg("");g("rl").scrollTop=0;g("rl").classList.add("on");
+   // لو بعد حذف المكرر صار أقل من 10: نكمّل من أغاني مختلفة (للمغني نفسه)
+   if(mine.length<10){
+    const art=String(mine[0].a||"").trim(),ex=[];
+    if(art){ex.push(art+" songs",art+" top hits",art+" best songs")}
+    ex.push(q+" songs");
+    const qs=[...new Set(ex.filter(z=>z.toLowerCase()!==q.toLowerCase()))];
+    const grab=z=>fetch(API()+"/api/search?q="+encodeURIComponent(z)).then(r=>r.ok?r.json():null).then(j=>j&&j.ok&&Array.isArray(j.items)?j.items:[]).catch(()=>[]);
+    qs.reduce((p,z)=>p.then(async()=>{
+     if(RES!==mine||mine.length>=10)return;
+     const items=await grab(z);
+     if(RES!==mine)return;
+     const before=mine.length;addUniq(mine,seen,items);
+     if(mine.length!==before)rlist()
+    }),Promise.resolve())
+   }
   }catch(e){if(my!==sTok)return;lastQ="";RES=[];rlist();smsg((e&&e.srv)||t("mse"))}
   finally{if(my===sTok)g("sb").classList.remove("ld")}
  }
