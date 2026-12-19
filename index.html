@@ -681,16 +681,18 @@ const SONGS=[
  function unlock(){if(ul)return;silent=true;au.src=SIL;const p=au.play();if(p&&p.catch)p.catch(()=>{})}
  async function prep(x,my){
   au.pause();stat(t("mpr"));
-  const t0=Date.now();
+  const t0=Date.now();let fails=0;
   try{
    for(;;){
     let d={},ok=false;
-    try{const r=await fetch(API()+"/api/prepare?id="+encodeURIComponent(x.id));ok=r.ok;d=await r.json().catch(()=>({}))}catch(e){throw{}}
+    try{const r=await fetch(API()+"/api/prepare?id="+encodeURIComponent(x.id));ok=r.ok;d=await r.json().catch(()=>({}));
+     if(r.status===502||r.status===504){ok=false;fails++;if(fails<=3){await wait(1500);if(my!==tok)return;continue}}else fails=0}
+    catch(e){fails++;if(fails<=3){await wait(1500);if(my!==tok)return;continue}throw{}}
     if(my!==tok)return;
     if(!ok||d.status==="error")throw{srv:d.error};
     if(d.status==="ready")break;
-    if(Date.now()-t0>120000)throw{};
-    await wait(400);
+    if(Date.now()-t0>90000)throw{};
+    await wait(300);
     if(my!==tok)return;
    }
    msg="";setSrc(API()+"/api/stream?id="+encodeURIComponent(x.id));loaded=true;lbl();au.play().catch(()=>{});
@@ -703,7 +705,7 @@ const SONGS=[
   for(let k=1;k<=1;k++){const x=Q[(cur+k)%Q.length];
    if(!x||!x.id||x.u||PFD.has(x.id)||x===Q[cur])continue;
    fetch(API()+"/api/prepare?id="+encodeURIComponent(x.id)+"&pf=1").then(r=>r.json()).then(d=>{if(d&&(d.status==="ready"||d.status==="pending"))PFD.add(x.id)}).catch(()=>{})}}
- setInterval(pf,3000);
+ // (التجهيز المسبق متوقف: كان يضغط على السيرفر ويسبب انطفاء البوت)
  function load(i,play){
   cur=(i+Q.length)%Q.length;const x=Q[cur],my=++tok;star();
   msg="";setTitle(x.n);sl.value=0;fill(sl);g("mpa").textContent="00:00";g("mpd").textContent="00:00";
