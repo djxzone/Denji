@@ -166,6 +166,18 @@ select:focus,input.f:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 
 .stl button.on{opacity:1;border-color:var(--ac);transform:translateX(0);box-shadow:0 8px 24px -14px var(--ac)}.stl button.on b{background:var(--ac);color:var(--ink)}
 .ctl{display:flex;gap:8px;flex-wrap:wrap}
 .ctl button{border:1px solid var(--line);background:color-mix(in srgb,var(--card) 60%,transparent);border-radius:12px;padding:8px 15px;font-weight:700;transition:.25s}.ctl button:hover{border-color:var(--ac)}.ctl button.on{border-color:var(--ac);color:var(--ac)}
+.gp{margin:26px 0 34px}.gh{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 16px;font-size:21px;line-height:1.4;text-align:center;color:var(--gold)}.gh svg{width:30px;height:30px;flex:none}.gp .pl{margin-bottom:14px}
+.gs{margin:0}.gs ol{margin:0;padding-inline-start:22px;display:grid;gap:8px;color:var(--mut);line-height:1.8}.gs ol li::marker{color:var(--ac);font-weight:700}.gs ol b{color:inherit}
+.tbar{position:absolute;left:0;right:0;bottom:0;height:9%;background:#1f2c34;display:flex;justify-content:space-around;align-items:center;font-size:10px;color:#9fb0b9;z-index:3}.tbar span{display:grid;justify-items:center;gap:1px;padding:0 6px;border-radius:10px;transition:.25s}.tbar span i{font-style:normal;font-size:15px}.tbar span.h{color:#25d366}
+.sset{position:absolute;inset:0;background:#0b141a;opacity:0;transform:translateY(12px);transition:.35s;z-index:2}.sset.on{opacity:1;transform:none}
+.sset .wb{justify-content:center}.sl2{position:absolute;left:0;right:0;top:13%;display:grid;gap:2px;padding:6px 10px}.sl2 div{display:flex;gap:10px;align-items:center;padding:11px 10px;border-radius:10px;font-size:13px;transition:.2s}.sl2 div i{font-style:normal;font-size:16px;width:22px;text-align:center}.sl2 div.h{background:#2a3942}
+.ios .wb{justify-content:center;background:#121b22;font-size:14px}.ios .gbtn,.ios .okc{background:#25d366}
+.ih{position:absolute;top:0;left:0;right:0;padding:36px 16px 6px;background:#0b141a}.ih .it{display:block;font-size:26px;font-weight:800;text-align:start}
+.isr{position:absolute;top:19%;left:14px;right:14px;height:7%;border-radius:12px;background:#1c272e}
+.ic{top:28%!important}.ic i{width:38px!important;height:38px!important}
+.ipr{position:absolute;top:15%;left:14px;right:14px;display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#1c272e}.ipr i{width:46px;height:46px;border-radius:50%;background:#2c3b44}.ipr s{flex:1;height:10px;border-radius:9px;background:#2c3b44;text-decoration:none;box-shadow:0 16px #243239}
+.ig{position:relative;margin:0 14px;top:calc(15% + 80px);margin-bottom:12px;border-radius:14px;background:#1c272e;overflow:hidden}.ig>div{display:flex;gap:12px;align-items:center;padding:12px 12px;font-size:13px;transition:.2s}.ig>div+div{border-top:1px solid #0b141a}.ig em{font-style:normal;width:24px;text-align:center;font-size:15px}.ig s{flex:1;height:9px;border-radius:9px;background:#2c3b44;text-decoration:none}.ig>div.h{background:#2a3942;color:#25d366;font-weight:700}
+.tbar{height:10%!important;background:#121b22!important;padding-bottom:4px;border-top:1px solid #ffffff10}.tbar b{font-size:9px;font-weight:600}.tbar span{opacity:.75}.tbar span.h{opacity:1;color:#25d366}
 .pl:fullscreen{background:var(--bg);padding:20px;overflow:auto}
 /* features etc */
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
@@ -342,12 +354,9 @@ footer small{letter-spacing:.3em;font-size:11px;color:var(--mut)}
 </section>
 
 <section id="guide" data-pg="guide"><h2 class="t rv" data-i="gt"></h2><p class="sub rv" data-i="gs"></p>
-<div class="card dv rv" id="gAnd"><h3><span data-i="gandT"></span><svg viewBox="0 0 24 24" fill="#3ddc84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-8.94 0L5.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 001 18h22a10.78 10.78 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg></h3><ol data-i="gandS"></ol></div>
-<div class="card gb pl rv" id="player"><div class="stage"><div class="phone"><div class="scr" id="scr"></div></div></div>
-<div class="pc"><div class="pg" id="pg"></div><div class="stl" id="stl"></div>
-<div class="ctl"><button id="pv">⏮</button><button id="pp"></button><button id="nx">⏭</button><button data-sp=".5">0.5x</button><button data-sp="1" class="on">1x</button><button data-sp="1.5">1.5x</button><button data-sp="2">2x</button><button id="fs">⛶</button></div>
-<p class="hint" data-i="sim"></p></div></div>
-<div class="card dv rv" id="gIos"><h3><span data-i="giosT"></span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg></h3><ol data-i="giosS"></ol></div></section>
+<div class="gp rv" id="gAnd"><h3 class="gh"><span data-i="gandT"></span><svg viewBox="0 0 24 24" fill="#3ddc84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-8.94 0L5.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 001 18h22a10.78 10.78 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg></h3><div class="card gb pl" id="pAnd"></div></div>
+<div class="gp rv" id="gIos"><h3 class="gh"><span data-i="giosT"></span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg></h3><div class="card gb pl" id="pIos"></div></div>
+</section>
 
 <section id="how" data-pg="guide"><div class="how" id="howl"></div></section>
 
@@ -412,7 +421,7 @@ mq:["كود اقتران من 8 خانات","تنصيب سريع","بدون QR",
 lv:"حالة النظام",bots:"بوت متصل الآن",resp:"زمن الاستجابة",srv:"حالة الخادم",min:"الأقل",avg:"المتوسط",max:"الأعلى",stay:"مدة بقائك هنا",up:"متصل",dn:"غير متصل",
 hw:[["اكتب رقمك","اختر دولتك ثم اكتب رقم واتساب الذي تريد تحويله إلى بوت."],["اضغط تنصيب","سيظهر كود من 8 خانات، انسخه بضغطة واحدة."],["اربط الجهاز","واتساب ← الأجهزة المرتبطة ← ربط جهاز ← الربط برقم الهاتف."],["استمتع","بعد إكمال الربط يعمل البوت مباشرة على رقمك."]],
 gt:"شرح خطوات التنصيب",gs:"طريقة ربط البوت مع واتساب خطوة بخطوة.",prev:"السابق",next:"التالي",play:"تشغيل",pause:"إيقاف",sim:"محاكاة تعليمية فقط، لا تنفّذ أي تنصيب حقيقي.",
-tut:["اضغط النقاط الثلاث واختر «الأجهزة المرتبطة»","اضغط «ربط جهاز»","اختر «الربط برقم الهاتف بدلاً من ذلك»","أدخل الكود المكوّن من 8 خانات","ينتهي الربط ويبدأ البوت العمل"],
+tut:["اضغط النقاط الثلاث واختر «الأجهزة المرتبطة»","اضغط «ربط جهاز»","اختر «الربط برقم الهاتف بدلاً من ذلك»","أدخل الكود المكوّن من 8 خانات","ينتهي الربط ويبدأ البوت العمل"],tutI:["اذهب لتبويب «الإعدادات» أسفل اليمين واختر «الأجهزة المرتبطة»","اضغط «ربط جهاز»","اختر «الربط برقم الهاتف بدلاً من ذلك»","أدخل الكود المكوّن من 8 خانات","ينتهي الربط ويبدأ البوت العمل"],iset:"الإعدادات",ichats:"الدردشات",
 ph:{app:"واتساب",menu:["مجموعة جديدة","الأجهزة المرتبطة","الإعدادات"],ld:"الأجهزة المرتبطة",ldt:"استخدم واتساب على أجهزة أخرى",lb:"ربط جهاز",alt:"الربط برقم الهاتف بدلاً من ذلك",enter:"أدخل كود الربط",hint:"الكود المكوّن من 8 خانات",linking:"جارٍ الربط…",ok:"تم ربط الجهاز",act:"نشط الآن",scan:"امسح الرمز"},
 ft:"مميزات البوت",fe:[["⚡","تنصيب سريع","واجهة بسيطة وواضحة"],["🔑","بدون QR","ربط بكود الاقتران"],["🧩","أوامر متقدمة","مميزات متنوعة"],["🛡","حماية","تنبيهات وإرشادات"]],
 role:"مطور البوت",wa:"التواصل عبر واتساب",tg:"التواصل عبر تيليجرام",
@@ -437,7 +446,7 @@ mq:["8-character pairing code","Quick install","No QR","Advanced commands","Prot
 lv:"System status",bots:"Bots online",resp:"Response time",srv:"Server",min:"Min",avg:"Avg",max:"Max",stay:"Time here",up:"Online",dn:"Offline",
 hw:[["Enter your number","Pick your country and type the WhatsApp number to turn into a bot."],["Press Install","An 8-character code appears. Copy it in one tap."],["Link the device","WhatsApp → Linked devices → Link a device → Link with phone number."],["Enjoy","Once linked, the bot runs on your number right away."]],
 gt:"Installation steps",gs:"How to link the bot to WhatsApp, step by step.",prev:"Back",next:"Next",play:"Play",pause:"Pause",sim:"Teaching simulation only, it does not install anything.",
-tut:["Tap the three dots and choose “Linked devices”","Tap “Link a device”","Choose “Link with phone number instead”","Enter the 8-character code","Linking ends and the bot starts working"],
+tut:["Tap the three dots and choose “Linked devices”","Tap “Link a device”","Choose “Link with phone number instead”","Enter the 8-character code","Linking ends and the bot starts working"],tutI:["Go to the “Settings” tab at the bottom right and choose “Linked devices”","Tap “Link a device”","Choose “Link with phone number instead”","Enter the 8-character code","Linking ends and the bot starts working"],iset:"Settings",ichats:"Chats",
 ph:{app:"WhatsApp",menu:["New group","Linked devices","Settings"],ld:"Linked devices",ldt:"Use WhatsApp on other devices",lb:"Link a device",alt:"Link with phone number instead",enter:"Enter linking code",hint:"The 8-character code",linking:"Linking…",ok:"Device linked",act:"Active now",scan:"Scan the code"},
 ft:"Bot features",fe:[["⚡","Quick install","Simple, clear interface"],["🔑","No QR","Link with a pairing code"],["🧩","Advanced commands","Many features"],["🛡","Protection","Alerts and guidance"]],
 role:"Bot developer",wa:"Contact on WhatsApp",tg:"Contact on Telegram",
@@ -467,50 +476,67 @@ const dial=()=>$("cc").selectedOptions[0].dataset.d;
 const el=(h)=>{const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild};
 // ---------- brand ----------
 function setBrand(){$("brand").innerHTML=[...CONFIG.BRAND].map((c,i)=>c===" "?"<span>&nbsp;</span>":`<span style="animation-delay:${i*.07}s,${i*.07+.9}s">${c}</span>`).join("")}
-// ---------- phone scenes ----------
-function buildPhone(){const p=t("ph");const keys=Array.from({length:30},()=>"<i></i>").join("");
- $("scr").innerHTML=`
-<div class="sc" data-s="0"><div class="wb"><span>${p.app}</span><span class="dd">⋮</span></div><div class="cr"><div><i></i><s></s></div><div><i></i><s></s></div><div><i></i><s></s></div><div><i></i><s></s></div></div>
- <div class="menu" id="mn0"><div>${p.menu[0]}</div><div id="mi">${p.menu[1]}</div><div>${p.menu[2]}</div></div></div>
-<div class="sc" data-s="1"><div class="wb"><span>← ${p.ld}</span></div><div class="big2">💻</div><div class="t2">${p.ldt}</div><div class="gbtn" id="gb1">${p.lb}</div></div>
-<div class="sc" data-s="2"><div class="wb"><span>← ${p.lb}</span></div><div class="qr"><div class="qf"><b></b><b></b><b></b><b></b></div><div class="t2" style="top:12%">${p.scan}</div></div><div class="alt" id="alt">${p.alt}</div></div>
-<div class="sc" data-s="3"><div class="wb"><span>←</span></div><div class="ent"><h4>${p.enter}</h4><p>${p.hint}</p><div class="bx" id="bx"></div></div><div class="kb" id="kb">${keys}</div></div>
-<div class="sc" data-s="4"><div class="lk"><div id="lk1"><div class="spn"></div><div>${p.linking}</div></div><div id="lk2" style="display:none"><div class="okc"><svg viewBox="0 0 40 40"><path d="M9 21l8 8 14-16" fill="none" stroke="#04200f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b style="font-size:16px">${p.ok}</b><div class="dvc" id="dvc"><i>🤖</i><div><b>${CONFIG.BRAND}</b><span>${p.act}</span></div></div></div></div></div>
-<div class="fg" id="fg"><svg viewBox="0 0 16 22"><path d="M1 1v16l4-3.6 2.8 6.2 2.6-1.2-2.8-6H13z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg></div>`;
- $("bx").innerHTML=Array.from({length:8},(_,i)=>(i===4?"<u></u>":"")+"<s></s>").join("");
- SC=[...document.querySelectorAll("#scr .sc")]}
-// ---------- tutorial engine ----------
+// ---------- phone scenes + tutorial players (Android / iPhone) ----------
 const DUR=[4800,3800,4000,6600,5200],TOT=DUR.reduce((a,b)=>a+b);
-const K=[[[0,50,92],[700,91,7],[1500,91,7,1],[2600,65,24],[3500,65,24,1]],[[0,50,92],[800,50,62],[2000,50,62,1]],[[0,30,60],[800,50,88],[2200,50,88,1]],[[0,50,60]],[[0,50,60]]];
-const CODE="DENJIBOT";let SC=[],pos=0,playing=true,speed=1,last=0,running=false,sidx=-1,conf=false,tut=0;
-function at(p){let a=0;for(let i=0;i<5;i++){if(p<a+DUR[i])return[i,p-a];a+=DUR[i]}return[4,DUR[4]-1]}
+const KA=[[[0,50,92],[700,91,7],[1500,91,7,1],[2600,65,24],[3500,65,24,1]],[[0,50,92],[800,50,62],[2000,50,62,1]],[[0,30,60],[800,50,88],[2200,50,88,1]],[[0,50,60]],[[0,50,60]]];
+const KI=[[[0,50,60],[900,90,94],[1700,90,94,1],[2700,40,41],[3500,40,41,1]],KA[1],KA[2],KA[3],KA[4]];
+const CODE="DENJIBOT";
 const T0=i=>DUR.slice(0,i).reduce((a,b)=>a+b,0);
 const tg=(e,c,v)=>e&&e.classList.toggle(c,!!v);
-function confetti(){if(RM)return;const host=$("scr");const cols=["#25d366","#3fd8d4","#f0c978","#8aa4ff","#fff"];
- for(let i=0;i<22;i++){const c=document.createElement("i");c.className="cf";c.style.background=cols[i%5];host.appendChild(c);
-  const x=(Math.random()-.5)*220,y=-60-Math.random()*90;c.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${x}px,${y}px) rotate(${Math.random()*540}deg)`,opacity:1,offset:.45},{transform:`translate(${x*1.3}px,${y+260}px) rotate(900deg)`,opacity:0}],{duration:1700,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=()=>c.remove()}}
-function render(){const[i,lt]=at(pos);
- if(i!==sidx){SC.forEach((s,k)=>tg(s,"on",k===i));sidx=i;conf=false;tut=i;paintSteps()}
- const fg=$("fg"),kf=K[i].filter(k=>k[0]<=lt).pop()||K[i][0];
- fg.style.left=kf[1]+"%";fg.style.top=kf[2]+"%";fg.style.opacity=i<3?1:0;tg(fg,"tap",kf[3]&&lt-kf[0]<380);
- if(i===0){tg($("mn0"),"on",lt>=1750&&lt<3900);tg($("mi").parentNode.children[1],"h",lt>=3500)}
- if(i===1)tg($("gb1"),"p",lt>=2000);
- if(i===2)tg($("alt"),"h",lt>=2200);
- if(i===3){const n=Math.max(0,Math.min(8,Math.floor((lt-1000)/520)));const b=$("bx").querySelectorAll("s");b.forEach((s,k)=>{s.textContent=k<n?CODE[k]:"";tg(s,"f",k<n)});
-  const hot=n>0&&n<=8&&((lt-1000)%520)<260?(n*7)%30:-1;$("kb").querySelectorAll("i").forEach((k,x)=>tg(k,"h",x===hot))}
- if(i===4){const ok=lt>=1600;$("lk1").style.display=ok?"none":"";$("lk2").style.display=ok?"":"none";tg($("dvc"),"on",lt>=2600);if(ok&&!conf){conf=true;confetti()}}
- const bs=$("pg").children;for(let k=0;k<5;k++)bs[k].firstChild.style.width=(k<i?100:k===i?lt/DUR[k]*100:0)+"%"}
-function loop(now){if(!running)return;const dt=Math.max(0,Math.min(now-last,100));last=now;if(playing){pos+=dt*speed;if(pos>=TOT)pos=0}render();requestAnimationFrame(loop)}
-function runOn(){if(running)return;running=true;last=performance.now();requestAnimationFrame(loop)}
-function paintSteps(){$("stl").querySelectorAll("button").forEach((b,k)=>tg(b,"on",k===tut))}
-function drawTut(){const s=t("tut");$("stl").innerHTML=s.map((x,k)=>`<button data-k="${k}"><b>${k+1}</b><span>${x}</span></button>`).join("");
- $("pg").innerHTML=s.map((_,k)=>`<button data-k="${k}" aria-label="${k+1}"><i></i></button>`).join("");$("pp").textContent=playing?"⏸ "+t("pause"):"▶ "+t("play");paintSteps()}
-const seek=k=>{pos=T0((k+5)%5);sidx=-1;render()};
-$("player").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)seek(+b.dataset.k);const s=e.target.closest("[data-sp]");if(s){speed=+s.dataset.sp;document.querySelectorAll("[data-sp]").forEach(x=>tg(x,"on",x===s))}});
-$("nx").onclick=()=>seek(tut+1);$("pv").onclick=()=>seek(tut-1);
-$("pp").onclick=()=>{playing=!playing;$("pp").textContent=playing?"⏸ "+t("pause"):"▶ "+t("play")};
-$("fs").onclick=()=>{const p=$("player");document.fullscreenElement?document.exitFullscreen():p.requestFullscreen?.()};
-new IntersectionObserver(es=>{if(es[0].isIntersecting)runOn();else running=false}).observe($("player"));
+function at(p){let a=0;for(let i=0;i<5;i++){if(p<a+DUR[i])return[i,p-a];a+=DUR[i]}return[4,DUR[4]-1]}
+const PLAYERS=[];
+function Player(k,ios){
+ const root=$("p"+k),K=ios?KI:KA,I=id=>$(k+id);
+ const st={SC:[],pos:0,playing:true,speed:1,last:0,running:false,sidx:-1,conf:false,tut:0};
+ root.innerHTML=`<div class="stage"><div class="phone"><div class="scr" id="${k}scr"></div></div></div>
+<div class="pc"><div class="pg" id="${k}pg"></div><div class="stl" id="${k}stl"></div>
+<div class="ctl"><button id="${k}pv">⏮</button><button id="${k}pp"></button><button id="${k}nx">⏭</button><button data-sp=".5">0.5x</button><button data-sp="1" class="on">1x</button><button data-sp="1.5">1.5x</button><button data-sp="2">2x</button><button id="${k}fs">⛶</button></div>
+<p class="hint" data-i="sim"></p></div>`;
+ function build(){const p=t("ph"),keys=Array.from({length:30},()=>"<i></i>").join("");
+  const s0=ios?`<div class="sc" data-s="0"><div class="ih"><span class="it">${t("ichats")}</span></div><div class="isr"></div><div class="cr ic"><div><i></i><s></s></div><div><i></i><s></s></div><div><i></i><s></s></div><div><i></i><s></s></div><div><i></i><s></s></div></div>
+  <div class="sset" id="${k}mn0"><div class="ih"><span class="it">${t("iset")}</span></div><div class="ipr"><i></i><s></s></div>
+   <div class="ig"><div><em>⭐</em><s></s></div><div id="${k}mi"><em>💻</em><span>${p.menu[1]}</span></div><div><em>📢</em><s></s></div></div>
+   <div class="ig"><div><em>🔑</em><s></s></div><div><em>🔒</em><s></s></div><div><em>💬</em><s></s></div></div></div>
+  <div class="tbar"><span><i>⭕</i></span><span><i>📞</i></span><span><i>👥</i></span><span><i>💬</i></span><span id="${k}tab"><i>⚙️</i><b>${t("iset")}</b></span></div></div>`
+  :`<div class="sc" data-s="0"><div class="wb"><span>${p.app}</span><span class="dd">⋮</span></div><div class="cr"><div><i></i><s></s></div><div><i></i><s></s></div><div><i></i><s></s></div><div><i></i><s></s></div></div>
+ <div class="menu" id="${k}mn0"><div>${p.menu[0]}</div><div id="${k}mi">${p.menu[1]}</div><div>${p.menu[2]}</div></div></div>`;
+  I("scr").classList.toggle("ios",!!ios);I("scr").innerHTML=s0+`
+<div class="sc" data-s="1"><div class="wb"><span>← ${p.ld}</span></div><div class="big2">💻</div><div class="t2">${p.ldt}</div><div class="gbtn" id="${k}gb1">${p.lb}</div></div>
+<div class="sc" data-s="2"><div class="wb"><span>← ${p.lb}</span></div><div class="qr"><div class="qf"><b></b><b></b><b></b><b></b></div><div class="t2" style="top:12%">${p.scan}</div></div><div class="alt" id="${k}alt">${p.alt}</div></div>
+<div class="sc" data-s="3"><div class="wb"><span>←</span></div><div class="ent"><h4>${p.enter}</h4><p>${p.hint}</p><div class="bx" id="${k}bx"></div></div><div class="kb" id="${k}kb">${keys}</div></div>
+<div class="sc" data-s="4"><div class="lk"><div id="${k}lk1"><div class="spn"></div><div>${p.linking}</div></div><div id="${k}lk2" style="display:none"><div class="okc"><svg viewBox="0 0 40 40"><path d="M9 21l8 8 14-16" fill="none" stroke="#04200f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b style="font-size:16px">${p.ok}</b><div class="dvc" id="${k}dvc"><i>🤖</i><div><b>${CONFIG.BRAND}</b><span>${p.act}</span></div></div></div></div></div>
+<div class="fg" id="${k}fg"><svg viewBox="0 0 16 22"><path d="M1 1v16l4-3.6 2.8 6.2 2.6-1.2-2.8-6H13z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg></div>`;
+  I("bx").innerHTML=Array.from({length:8},(_,i)=>(i===4?"<u></u>":"")+"<s></s>").join("");
+  st.SC=[...I("scr").querySelectorAll(".sc")];st.sidx=-1}
+ function confetti(){if(RM)return;const host=I("scr"),cols=["#25d366","#3fd8d4","#f0c978","#8aa4ff","#fff"];
+  for(let i=0;i<22;i++){const c=document.createElement("i");c.className="cf";c.style.background=cols[i%5];host.appendChild(c);
+   const x=(Math.random()-.5)*220,y=-60-Math.random()*90;c.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${x}px,${y}px) rotate(${Math.random()*540}deg)`,opacity:1,offset:.45},{transform:`translate(${x*1.3}px,${y+260}px) rotate(900deg)`,opacity:0}],{duration:1700,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=()=>c.remove()}}
+ function paintSteps(){I("stl").querySelectorAll("button").forEach((b,i)=>tg(b,"on",i===st.tut))}
+ function render(){if(!st.SC.length)return;const[i,lt]=at(st.pos);
+  if(i!==st.sidx){st.SC.forEach((s,j)=>tg(s,"on",j===i));st.sidx=i;st.conf=false;st.tut=i;paintSteps()}
+  const fg=I("fg"),kf=K[i].filter(x=>x[0]<=lt).pop()||K[i][0];
+  fg.style.left=kf[1]+"%";fg.style.top=kf[2]+"%";fg.style.opacity=i<3?1:0;tg(fg,"tap",kf[3]&&lt-kf[0]<380);
+  if(i===0){if(ios){tg(I("tab"),"h",lt>=1700);tg(I("mn0"),"on",lt>=1750);tg(I("mi"),"h",lt>=3500)}else{tg(I("mn0"),"on",lt>=1750&&lt<3900);tg(I("mi"),"h",lt>=3500)}}
+  if(i===1)tg(I("gb1"),"p",lt>=2000);
+  if(i===2)tg(I("alt"),"h",lt>=2200);
+  if(i===3){const n=Math.max(0,Math.min(8,Math.floor((lt-1000)/520))),b=I("bx").querySelectorAll("s");b.forEach((s,j)=>{s.textContent=j<n?CODE[j]:"";tg(s,"f",j<n)});
+   const hot=n>0&&n<=8&&((lt-1000)%520)<260?(n*7)%30:-1;I("kb").querySelectorAll("i").forEach((q,x)=>tg(q,"h",x===hot))}
+  if(i===4){const ok=lt>=1600;I("lk1").style.display=ok?"none":"";I("lk2").style.display=ok?"":"none";tg(I("dvc"),"on",lt>=2600);if(ok&&!st.conf){st.conf=true;confetti()}}
+  const bs=I("pg").children;for(let j=0;j<5;j++)bs[j].firstChild.style.width=(j<i?100:j===i?lt/DUR[j]*100:0)+"%"}
+ function loop(now){if(!st.running)return;const dt=Math.max(0,Math.min(now-st.last,100));st.last=now;if(st.playing){st.pos+=dt*st.speed;if(st.pos>=TOT)st.pos=0}render();requestAnimationFrame(loop)}
+ function runOn(){if(st.running)return;st.running=true;st.last=performance.now();requestAnimationFrame(loop)}
+ const seek=j=>{st.pos=T0((j+5)%5);st.sidx=-1;render()};
+ function draw(){const s=t(ios?"tutI":"tut");I("stl").innerHTML=s.map((x,j)=>`<button data-k="${j}"><b>${j+1}</b><span>${x}</span></button>`).join("");
+  I("pg").innerHTML=s.map((_,j)=>`<button data-k="${j}" aria-label="${j+1}"><i></i></button>`).join("");I("pp").textContent=st.playing?"⏸ "+t("pause"):"▶ "+t("play");paintSteps()}
+ root.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)seek(+b.dataset.k);const sp=e.target.closest("[data-sp]");if(sp){st.speed=+sp.dataset.sp;root.querySelectorAll("[data-sp]").forEach(x=>tg(x,"on",x===sp))}});
+ I("nx").onclick=()=>seek(st.tut+1);I("pv").onclick=()=>seek(st.tut-1);
+ I("pp").onclick=()=>{st.playing=!st.playing;I("pp").textContent=st.playing?"⏸ "+t("pause"):"▶ "+t("play")};
+ I("fs").onclick=()=>{document.fullscreenElement?document.exitFullscreen():root.requestFullscreen?.()};
+ new IntersectionObserver(es=>{if(es[0].isIntersecting)runOn();else st.running=false}).observe(root);
+ return{build,draw,render,reset(){st.sidx=-1;render()}}}
+function buildPhone(){PLAYERS.forEach(p=>p.build())}
+function drawTut(){PLAYERS.forEach(p=>{p.draw();p.render()})}
+PLAYERS.push(Player("And",false),Player("Ios",true));
 // ---------- i18n ----------
 function apply(){
  document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
@@ -526,7 +552,7 @@ function apply(){
  $("tp").innerHTML=["ih","iu","il","is2"].map((k,i)=>`<div class="pane" data-k="${i}">${t(k)}</div>`).join("");
  const mq=t("mq").map(x=>`<span>${x}</span>`).join("");$("mq").innerHTML=mq+mq+mq+mq;
  tab(+(ST("tab")||0));buildCountries();buildPhone();drawTut();paintStatus();setBrand();tipI=0;showTip();
- document.title=CONFIG.BRAND+" – "+t("ttl");setFavicon();reveal();sidx=-1;render()}
+ document.title=CONFIG.BRAND+" – "+t("ttl");setFavicon();reveal();PLAYERS.forEach(p=>p.reset())}
 function tab(k){document.querySelectorAll("#tb button").forEach(b=>b.classList.toggle("on",+b.dataset.k===k));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",+p.dataset.k===k));ST("tab",k)}
 $("tb").onclick=e=>{const b=e.target.closest("button");if(b)tab(+b.dataset.k)};
 $("lang").onclick=e=>{const b=e.target.closest("button");if(b){L=b.dataset.l;ST("lang",L);apply()}};
@@ -557,7 +583,7 @@ $("mnav").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefaul
 function show(id,sc=true){if(!SECS.includes(id))id="home";PG=id;
  if(MQ.matches){document.querySelectorAll("[data-pg]").forEach(e=>e.classList.toggle("on",e.dataset.pg===id));if(sc)scrollTo({top:0,behavior:"instant"})}
  else if(!sc&&id!=="home")$(id).scrollIntoView();
- reveal();sidx=-1}
+ reveal();PLAYERS.forEach(p=>p.reset())}
 function go(id){
  if(!MQ.matches){PG=id;history.replaceState(null,"","#"+id);return id==="home"?scrollTo({top:0,behavior:"smooth"}):$(id).scrollIntoView({behavior:"smooth"})}
  if(id===PG)return scrollTo({top:0,behavior:"smooth"});history.pushState(null,"","#"+id);show(id)}
@@ -661,6 +687,7 @@ const SONGS=[];   // القائمة تبدأ فاضية: تنضاف لها ال�
  function lbl(){g("mpql").textContent=ar()?"قائمة التشغيل":"Playing queue";g("mpc").textContent=msg||(Q.length?(cur+1)+" / "+Q.length:"0 / 0");}
  function fitT(){const b=g("mpn"),sp=b.firstChild;if(!sp||sp.nodeType!==1)return;b.classList.remove("mq2");sp.style.removeProperty("--o");sp.style.removeProperty("--t");
   const o=sp.scrollWidth-b.clientWidth;if(o>4){sp.style.setProperty("--o",-(o+8)+"px");sp.style.setProperty("--t",Math.max(6,o/22+4)+"s");b.classList.add("mq2")}}
+ (function(){const el=g("mpcv"),d=el.innerHTML;if(CONFIG.ICON){const im=new Image();im.alt="";im.referrerPolicy="no-referrer";im.onerror=()=>{el.innerHTML=d};im.src=CONFIG.ICON;el.innerHTML="";el.appendChild(im)}})();
  function setCover(x){const el=g("mpcv");if(!el.dataset.d)el.dataset.d=el.innerHTML;
   const u=x&&x.c;
   if(!u){el.innerHTML=el.dataset.d;return}
