@@ -99,6 +99,7 @@ input.f.bad{border-color:var(--bad)}
 select,input.f{background:color-mix(in srgb,var(--bg2) 80%,transparent);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-size:17px;transition:.25s;width:100%}
 input.f{letter-spacing:2px;direction:ltr;text-align:start}
 select:focus,input.f:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
+.dv{margin:14px 0}.dv h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:19px}.dv h3 svg{width:28px;height:28px;flex:none}.dv ol{margin:0;padding-inline-start:22px;display:grid;gap:8px;color:var(--mut);line-height:1.8}.dv ol li::marker{color:var(--ac);font-weight:700}.dv ol b{color:inherit}
 .hint{font-size:13.5px;color:var(--mut);margin:8px 0 0}
 .lnk{background:none;border:0;color:var(--ac);padding:0;font-weight:700;font-size:14px;text-decoration:underline}
 .msg{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:11px 14px;color:var(--mut);font-size:15px;transition:.3s}
@@ -217,7 +218,8 @@ dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);borde
 .mp{position:relative;width:100%;max-width:560px;margin:44px auto 0;padding:18px 20px 16px;direction:ltr;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--card) 88%,#fff 4%),color-mix(in srgb,var(--card) 80%,transparent));box-shadow:inset 0 1px 0 #ffffff12,0 18px 40px -26px var(--ac)}
 .mp .mh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .mp .mt{min-width:0;display:flex;align-items:center;gap:10px}
-.mp .mt i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ink)}
+.mp .mt i{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ink)}
+.mp .mt i img{width:100%;height:100%;object-fit:cover;display:block}
 .mp .mt b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tx)}
 .mp .mt small{color:var(--mut);font-size:12px}
 .mp button{border:0;background:none;color:var(--mut);display:grid;place-items:center;padding:8px;border-radius:50%;transition:.2s;-webkit-tap-highlight-color:transparent}
@@ -340,10 +342,12 @@ footer small{letter-spacing:.3em;font-size:11px;color:var(--mut)}
 </section>
 
 <section id="guide" data-pg="guide"><h2 class="t rv" data-i="gt"></h2><p class="sub rv" data-i="gs"></p>
+<div class="card dv rv" id="gAnd"><h3><span data-i="gandT"></span><svg viewBox="0 0 24 24" fill="#3ddc84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-8.94 0L5.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 001 18h22a10.78 10.78 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg></h3><ol data-i="gandS"></ol></div>
 <div class="card gb pl rv" id="player"><div class="stage"><div class="phone"><div class="scr" id="scr"></div></div></div>
 <div class="pc"><div class="pg" id="pg"></div><div class="stl" id="stl"></div>
 <div class="ctl"><button id="pv">⏮</button><button id="pp"></button><button id="nx">⏭</button><button data-sp=".5">0.5x</button><button data-sp="1" class="on">1x</button><button data-sp="1.5">1.5x</button><button data-sp="2">2x</button><button id="fs">⛶</button></div>
-<p class="hint" data-i="sim"></p></div></div></section>
+<p class="hint" data-i="sim"></p></div></div>
+<div class="card dv rv" id="gIos"><h3><span data-i="giosT"></span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg></h3><ol data-i="giosS"></ol></div></section>
 
 <section id="how" data-pg="guide"><div class="how" id="howl"></div></section>
 
@@ -360,7 +364,7 @@ footer small{letter-spacing:.3em;font-size:11px;color:var(--mut)}
 <div class="sb" id="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" type="search" dir="auto" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" data-p="msp"><button class="go" id="sg" type="button" data-i="msb"></button></div>
 <div class="sr"><span id="sm"></span></div>
 <ul class="rl" id="rl"></ul>
-<div class="mh"><div class="mt"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></i><div><b id="mpn">—</b><small id="mpc"></small></div></div></div>
+<div class="mh"><div class="mt"><i id="mpcv"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></i><div><b id="mpn">—</b><small id="mpc"></small></div></div></div>
 <div class="ra"><button class="fv" id="mpfv" type="button" hidden aria-pressed="false" aria-label="favorite"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg></button><button class="qb" id="mpq" type="button"><span id="mpql">Playing queue</span><svg viewBox="0 0 24 24"><path d="M3 6h13M3 12h13M3 18h7"/><path d="M19 15V6l3 1" /><circle cx="17" cy="16" r="2.2"/></svg></button></div>
 <div class="pr"><span id="mpa">00:00</span><input type="range" id="mps" min="0" max="1000" value="0" step="1"><span id="mpd">00:00</span></div>
 <div class="cs">
@@ -393,7 +397,7 @@ const CONFIG={
  DEV_NAME:"Lexo",
  DEV_AVATAR:"https://files.catbox.moe/05uvu5.jpg",
  WHATSAPP:"https://wa.me/MD7",   // رابط مباشر لمحادثتك (يوزر MD7)
- TELEGRAM:"https://t.me/le_xs"
+ TELEGRAM:"https://t.me/le_xo"
 };
 const D="AF:93 AL:355 DZ:213 AS:1684 AD:376 AO:244 AI:1264 AG:1268 AR:54 AM:374 AW:297 AU:61 AT:43 AZ:994 BS:1242 BH:973 BD:880 BB:1246 BY:375 BE:32 BZ:501 BJ:229 BM:1441 BT:975 BO:591 BA:387 BW:267 BR:55 IO:246 VG:1284 BN:673 BG:359 BF:226 BI:257 KH:855 CM:237 CA:1 CV:238 BQ:599 KY:1345 CF:236 TD:235 CL:56 CN:86 CO:57 KM:269 CG:242 CD:243 CK:682 CR:506 CI:225 HR:385 CU:53 CW:599 CY:357 CZ:420 DK:45 DJ:253 DM:1767 DO:1809 EC:593 EG:20 SV:503 GQ:240 ER:291 EE:372 SZ:268 ET:251 FK:500 FO:298 FJ:679 FI:358 FR:33 GF:594 PF:689 GA:241 GM:220 GE:995 DE:49 GH:233 GI:350 GR:30 GL:299 GD:1473 GP:590 GU:1671 GT:502 GG:44 GN:224 GW:245 GY:592 HT:509 HN:504 HK:852 HU:36 IS:354 IN:91 ID:62 IR:98 IQ:964 IE:353 IM:44 IT:39 JM:1876 JP:81 JE:44 JO:962 KZ:7 KE:254 KI:686 XK:383 KW:965 KG:996 LA:856 LV:371 LB:961 LS:266 LR:231 LY:218 LI:423 LT:370 LU:352 MO:853 MG:261 MW:265 MY:60 MV:960 ML:223 MT:356 MH:692 MQ:596 MR:222 MU:230 YT:262 MX:52 FM:691 MD:373 MC:377 MN:976 ME:382 MS:1664 MA:212 MZ:258 MM:95 NA:264 NR:674 NP:977 NL:31 NC:687 NZ:64 NI:505 NE:227 NG:234 NU:683 NF:672 KP:850 MK:389 MP:1670 NO:47 OM:968 PK:92 PW:680 PS:970 PA:507 PG:675 PY:595 PE:51 PH:63 PL:48 PT:351 PR:1787 QA:974 RE:262 RO:40 RU:7 RW:250 BL:590 SH:290 KN:1869 LC:1758 MF:590 PM:508 VC:1784 WS:685 SM:378 ST:239 SA:966 SN:221 RS:381 SC:248 SL:232 SG:65 SX:1721 SK:421 SI:386 SB:677 SO:252 ZA:27 KR:82 SS:211 ES:34 LK:94 SD:249 SR:597 SE:46 CH:41 SY:963 TW:886 TJ:992 TZ:255 TH:66 TL:670 TG:228 TK:690 TO:676 TT:1868 TN:216 TR:90 TM:993 TC:1649 TV:688 VI:1340 UG:256 UA:380 AE:971 GB:44 US:1 UY:598 UZ:998 VU:678 VA:379 VE:58 VN:84 WF:681 YE:967 ZM:260 ZW:263 AX:358".split(" ").map(x=>x.split(":"));
 const T={
@@ -401,7 +405,7 @@ ar:{offm:"التنصيب متوقف حالياً لأن النظام غير مت
 it:"تنصيب البوت",is:"أدخل رقمك واحصل على كود الربط خلال ثوانٍ",s1:"رقمك",s2:"الكود",s3:"الربط",lbl:"رقم الواتساب",
 hint:"اكتب رقمك بدون رمز الدولة وبدون 0 في البداية، أو الصق الرقم كاملاً.",paste:"لصق من الحافظة",go:"تنصيب",m0:"اختر دولتك، اكتب رقمك، ثم اضغط تنصيب.",
 work:"جارٍ إنشاء الكود…",cl:"كود الاقتران",left:"ينتهي الكود خلال",copy:"نسخ الكود",copied:"تم النسخ ✓",newc:"كود جديد",
-cm:"الآن افتح واتساب ← الأجهزة المرتبطة ← ربط جهاز ← الربط برقم الهاتف، وأدخل الكود.",okm:"تم الربط بنجاح، البوت يعمل الآن ✅",exp:"انتهى الكود. اضغط «كود جديد» للحصول على غيره.",
+cm:"لمعرفة خطوات التنصيب في جهازك اذهب إلى",gandT:"خطوات التنصيب في جهاز Android",gandS:"<li>افتح واتساب على الرقم اللي تبي تنصّب عليه.</li><li>اضغط على <b>النقاط الثلاث ⋮</b> أعلى اليمين.</li><li>اختر <b>الأجهزة المرتبطة</b> ثم <b>ربط جهاز</b>.</li><li>اضغط <b>الربط برقم الهاتف بدلاً من ذلك</b>.</li><li>أدخل الكود اللي ظهر لك في الموقع وانتظر الاتصال.</li>",giosT:"خطوات التنصيب في جهاز iPhone",giosS:"<li>افتح واتساب على الرقم اللي تبي تنصّب عليه.</li><li>اذهب لتبويب <b>الإعدادات</b> أسفل اليمين.</li><li>اختر <b>الأجهزة المرتبطة</b> ثم <b>ربط جهاز</b>.</li><li>اضغط <b>الربط برقم الهاتف بدلاً من ذلك</b> (أسفل الشاشة).</li><li>أدخل الكود اللي ظهر لك في الموقع وانتظر الاتصال.</li>",cmgo:"شرح التنصيب",okm:"تم الربط بنجاح، البوت يعمل الآن ✅",exp:"انتهى الكود. اضغط «كود جديد» للحصول على غيره.",
 bad:"الرقم غير صحيح. تأكد من الدولة والرقم.",net:"تعذّر الوصول للخادم، حاول بعد قليل.",tipl:"نصيحة",
 tips:["اكتب رقمك بدون الصفر الأول.","الكود صالح لدقائق قليلة، أدخله فوراً.","لا تشارك الكود مع أحد.","تأكد أن واتساب محدّث لآخر إصدار.","تقدر تفصل البوت في أي وقت من الأجهزة المرتبطة."],
 mq:["كود اقتران من 8 خانات","تنصيب سريع","بدون QR","أوامر متقدمة","حماية وتنبيهات","يعمل على رقمك مباشرة"],
@@ -426,7 +430,7 @@ en:{offm:"Installation is paused because the system is offline. Try later.",ttl:
 it:"Install the bot",is:"Enter your number and get a pairing code in seconds",s1:"Number",s2:"Code",s3:"Link",lbl:"WhatsApp number",
 hint:"Type your number without the country code or a leading zero, or paste the full number.",paste:"Paste from clipboard",go:"Install",m0:"Pick your country, type your number, then press Install.",
 work:"Creating your code…",cl:"Pairing code",left:"Code expires in",copy:"Copy code",copied:"Copied ✓",newc:"New code",
-cm:"Now open WhatsApp → Linked devices → Link a device → Link with phone number, and enter the code.",okm:"Linked successfully, your bot is running ✅",exp:"The code expired. Press “New code”.",
+cm:"To find the installation steps for your phone, go to",gandT:"Install steps on Android",gandS:"<li>Open WhatsApp on the number you want to install on.</li><li>Tap the <b>three dots ⋮</b> at the top right.</li><li>Choose <b>Linked devices</b> then <b>Link a device</b>.</li><li>Tap <b>Link with phone number instead</b>.</li><li>Enter the code shown on the site and wait for the connection.</li>",giosT:"Install steps on iPhone",giosS:"<li>Open WhatsApp on the number you want to install on.</li><li>Go to the <b>Settings</b> tab at the bottom right.</li><li>Choose <b>Linked devices</b> then <b>Link a device</b>.</li><li>Tap <b>Link with phone number instead</b> (bottom of the screen).</li><li>Enter the code shown on the site and wait for the connection.</li>",cmgo:"Installation guide",okm:"Linked successfully, your bot is running ✅",exp:"The code expired. Press “New code”.",
 bad:"Invalid number. Check the country and the number.",net:"Cannot reach the server, try again shortly.",tipl:"Tip",
 tips:["Type your number without the leading zero.","The code is short-lived, enter it right away.","Never share your code.","Make sure WhatsApp is up to date.","You can unlink the bot any time from Linked devices."],
 mq:["8-character pairing code","Quick install","No QR","Advanced commands","Protection & alerts","Runs on your own number"],
@@ -600,7 +604,7 @@ $("go").onclick=async()=>{const n=full();
  $("go").disabled=true;$("code").style.display="none";$("cv").style.opacity=1;say(t("work"));
  try{const r=await fetch(CONFIG.API+"/api/pair",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({number:n})});
   const d=await r.json().catch(()=>({}));if(!r.ok||!d.code)throw new Error(d.error||"x");
-  showCode(d.code);$("code").style.display="block";step(2);say(t("cm"));countdown();pollSt(n);
+  showCode(d.code);$("code").style.display="block";step(2);say(t("cm"));{const a=document.createElement("a");a.href="#guide";a.textContent=t("cmgo");a.style.cssText="margin-inline-start:6px;color:var(--ac);text-decoration:underline";$("msg").append(" ",a)}countdown();pollSt(n);
   $("code").scrollIntoView({block:"center",behavior:"smooth"})
  }catch(e){say(e instanceof TypeError||e.message==="x"?t("net"):e.message,"err")}
  $("go").disabled=false};
@@ -637,20 +641,12 @@ let pm=0;document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"|
 apply();show(location.hash.slice(1),false);health();setInterval(health,15000);
 
 /* ===== المشغل: عدّل أسماء الأغاني من هنا ===== */
-const SONGS=[
- {n:"الأغنية 1",u:"https://x0.at/mmgB.mp3"},
- {n:"الأغنية 2",u:"https://x0.at/W71Z.mp3"},
- {n:"الأغنية 3",u:"https://x0.at/a0D0.mp3"},
- {n:"الأغنية 4",u:"https://x0.at/eejm.mp3"},
- {n:"الأغنية 5",u:"https://x0.at/Fiot.mp3"},
- {n:"الأغنية 6",u:"https://x0.at/rYAS.mp3"},
- {n:"الأغنية 7",u:"https://x0.at/Oed0.mp3"}
-];
+const SONGS=[];   // القائمة تبدأ فاضية: تنضاف لها الأغاني اللي تنجّمها بس
 (function(){
  const g=i=>document.getElementById(i),au=g("mpau"),box=g("mp"),sl=g("mps"),vs=g("mpvs");
- const FAV_MIN=3,FK="dj_fav";
- let FAV=(()=>{try{const a=JSON.parse(sessionStorage.getItem(FK)||"[]");return Array.isArray(a)?a.filter(x=>x&&x.id):[]}catch{return[]}})(),PLIST,lastQ="",ft=0;
- const mk=()=>FAV.length>=FAV_MIN?SONGS.concat(FAV):SONGS.slice();
+ const FK="dj_fav";
+ let FAV=(()=>{try{const a=JSON.parse(localStorage.getItem(FK)||sessionStorage.getItem(FK)||"[]");return Array.isArray(a)?a.filter(x=>x&&x.id):[]}catch{return[]}})(),PLIST,lastQ="",ft=0;
+ const mk=()=>SONGS.concat(FAV);
  PLIST=mk();
  let Q=PLIST,cur=0,shuf=false,rep=0,loaded=false,tok=0,sTok=0,msg="",silent=false,ul=false,RES=[];
  const SIL="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
@@ -662,16 +658,22 @@ const SONGS=[
  const API=()=>CONFIG.API||"";
  const dur=v=>{v=Math.round(+v||0);return v>0?Math.floor(v/60)+":"+String(v%60).padStart(2,"0"):""};
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
- function lbl(){g("mpql").textContent=ar()?"قائمة التشغيل":"Playing queue";g("mpc").textContent=msg||((cur+1)+" / "+Q.length);}
+ function lbl(){g("mpql").textContent=ar()?"قائمة التشغيل":"Playing queue";g("mpc").textContent=msg||(Q.length?(cur+1)+" / "+Q.length:"0 / 0");}
  function fitT(){const b=g("mpn"),sp=b.firstChild;if(!sp||sp.nodeType!==1)return;b.classList.remove("mq2");sp.style.removeProperty("--o");sp.style.removeProperty("--t");
   const o=sp.scrollWidth-b.clientWidth;if(o>4){sp.style.setProperty("--o",-(o+8)+"px");sp.style.setProperty("--t",Math.max(6,o/22+4)+"s");b.classList.add("mq2")}}
+ function setCover(x){const el=g("mpcv");if(!el.dataset.d)el.dataset.d=el.innerHTML;
+  const u=x&&x.c;
+  if(!u){el.innerHTML=el.dataset.d;return}
+  const im=new Image();im.alt="";im.referrerPolicy="no-referrer";
+  im.onerror=()=>{if(el.firstChild===im)el.innerHTML=el.dataset.d};
+  im.src=u;el.innerHTML="";el.appendChild(im)}
  function setTitle(n){g("mpn").innerHTML="<span>"+esc(n)+"</span>";requestAnimationFrame(fitT);setTimeout(fitT,300)}
  function stat(x){msg=x||"";lbl()}
  function smsg(x){g("sm").textContent=x||""}
- function list(){const on=Q===PLIST;g("mpl").innerHTML=PLIST.map((x,i)=>`<li data-i="${i}" class="${on&&i===cur?"cur":""}"><em>${on&&i===cur&&!au.paused&&!silent?"♪":(x.id?"★":i+1)}</em><span dir="auto">${esc(x.n)}${x.a?" — "+esc(x.a):""}</span></li>`).join("")}
+ function list(){const on=Q===PLIST;g("mpl").innerHTML=!PLIST.length?`<li style="opacity:.6;cursor:default">${ar()?"فاضية — انجّم أغنية لتنضاف هنا":"Empty — star a song to add it here"}</li>`:PLIST.map((x,i)=>`<li data-i="${i}" class="${on&&i===cur?"cur":""}"><em>${on&&i===cur&&!au.paused&&!silent?"♪":(x.id?"★":i+1)}</em><span dir="auto">${esc(x.n)}${x.a?" — "+esc(x.a):""}</span></li>`).join("")}
  function star(){const x=Q[cur],b=g("mpfv"),f=!!(x&&x.id&&FAV.some(v=>v.id===x.id));b.hidden=!(x&&x.id);b.classList.toggle("on",f);b.setAttribute("aria-pressed",f)}
  function flash(m){smsg(m);clearTimeout(ft);ft=setTimeout(()=>{if(g("sm").textContent===m)smsg("")},3200)}
- function favSync(){try{sessionStorage.setItem(FK,JSON.stringify(FAV))}catch{}
+ function favSync(){try{localStorage.setItem(FK,JSON.stringify(FAV))}catch{try{sessionStorage.setItem(FK,JSON.stringify(FAV))}catch{}}
   const was=Q===PLIST,id=Q[cur]&&Q[cur].id;PLIST=mk();
   if(was){const k=PLIST.findIndex(v=>(id?v.id===id:v===Q[cur]));if(k>=0){Q=PLIST;cur=k}}
   lbl();list();star()}
@@ -707,13 +709,14 @@ const SONGS=[
    fetch(API()+"/api/prepare?id="+encodeURIComponent(x.id)+"&pf=1").then(r=>r.json()).then(d=>{if(d&&(d.status==="ready"||d.status==="pending"))PFD.add(x.id)}).catch(()=>{})}}
  // (التجهيز المسبق متوقف: كان يضغط على السيرفر ويسبب انطفاء البوت)
  function load(i,play){
+  if(!Q.length)return;
   cur=(i+Q.length)%Q.length;const x=Q[cur],my=++tok;star();
-  msg="";setTitle(x.n);sl.value=0;fill(sl);g("mpa").textContent="00:00";g("mpd").textContent="00:00";
+  msg="";setTitle(x.n);setCover(x);sl.value=0;fill(sl);g("mpa").textContent="00:00";g("mpd").textContent="00:00";
   if(x.u){setSrc(x.u);loaded=true;lbl();list();rlist();if(play)au.play().catch(()=>{});return}
   loaded=false;lbl();list();rlist();
   if(!play){au.pause();return}
   prep(x,my)}
- function toggle(){if(!loaded){unlock();load(cur,true)}else au.paused?au.play().catch(()=>{}):au.pause()}
+ function toggle(){if(!Q.length){flash(ar()?"قائمة التشغيل فاضية: ابحث عن أغنية وانجّمها لتنضاف هنا":"Queue is empty: search a song and star it to add it here");return}if(!loaded){unlock();load(cur,true)}else au.paused?au.play().catch(()=>{}):au.pause()}
  function next(auto){
   if(shuf&&Q.length>1){let n;do{n=Math.floor(Math.random()*Q.length)}while(n===cur);return load(n,true)}
   if(auto&&rep===0&&cur===Q.length-1){au.pause();return load(0,false)}
@@ -770,11 +773,10 @@ const SONGS=[
  g("rl").onclick=e=>{const li=e.target.closest("li");if(!li||!RES[+li.dataset.i])return;const i=+li.dataset.i;unlock();
   if(Q!==RES){Q=RES;load(i,true)}else if(i===cur&&loaded)toggle();else load(i,true);
   g("rl").classList.remove("on");smsg("")};
- setTitle(SONGS[0].n);addEventListener("resize",fitT);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitT);lbl();list();star();fill(sl);fill(vs);
+ setTitle(t("msp"));addEventListener("resize",fitT);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitT);lbl();list();star();fill(sl);fill(vs);
  g("mpfv").onclick=function(){const x=Q[cur];if(!x||!x.id)return;const i=FAV.findIndex(v=>v.id===x.id),A=ar();
   if(i>=0){FAV.splice(i,1);flash(A?"تم إلغاء النجمة":"Removed from favorites")}
-  else{FAV.push({id:x.id,n:x.n,a:x.a,c:x.c,d:x.d});const n=FAV.length;
-   flash(n<FAV_MIN?(A?`⭐ تم الحفظ (${n}/${FAV_MIN}) — تنضاف لقائمة التشغيل لما تنجّم ${FAV_MIN} أغاني`:`⭐ Saved (${n}/${FAV_MIN}) — added to the queue once you star ${FAV_MIN} songs`):n===FAV_MIN?(A?"⭐ انضافت أغانيك المفضلة لقائمة التشغيل":"⭐ Your favorites were added to the queue"):(A?"⭐ انضافت لقائمة التشغيل":"⭐ Added to the queue"))}
+  else{FAV.push({id:x.id,n:x.n,a:x.a,c:x.c,d:x.d});flash(A?"⭐ انضافت لقائمة التشغيل":"⭐ Added to the queue")}
   favSync();this.classList.remove("pop");void this.offsetWidth;if(FAV.some(v=>v.id===x.id))this.classList.add("pop")};
  g("mpp").onclick=toggle;
  g("mpx").onclick=()=>{unlock();next(false)};
@@ -784,7 +786,7 @@ const SONGS=[
  g("mpr").onclick=function(){rep=(rep+1)%3;this.classList.toggle("on",rep>0);g("mp1").style.display=rep===2?"":"none"};
  g("mpq").onclick=()=>g("mpl").classList.toggle("on");
  g("mpm").onclick=function(){g("mpvl").classList.toggle("on");this.classList.toggle("on")};
- g("mpl").onclick=e=>{const li=e.target.closest("li");if(!li)return;const i=+li.dataset.i;unlock();
+ g("mpl").onclick=e=>{const li=e.target.closest("li");if(!li||li.dataset.i==null)return;const i=+li.dataset.i;unlock();
   if(Q!==PLIST){Q=PLIST;load(i,true)}else i===cur&&loaded?toggle():load(i,true)};
  vs.oninput=()=>{au.volume=vs.value/100;fill(vs)};
  sl.oninput=()=>{fill(sl);if(isFinite(au.duration))au.currentTime=sl.value/1000*au.duration};
